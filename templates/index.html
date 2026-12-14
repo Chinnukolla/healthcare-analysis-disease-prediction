@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}
+HealthAI | Healthcare Analysis & Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="badge">
+
+            <i class="fa-solid fa-robot"></i>
+
+            AI Powered Healthcare
+
+        </div>
+
+        <h1 class="hero-title">
+
+            <span>
+                Healthcare Analysis
+            </span>
+
+            &
+
+            <br>
+
+            Disease Prediction
+
+            <br>
+
+            System
+
+        </h1>
+
+        <p class="hero-description">
+
+            HealthAI analyzes patient information and selected symptoms
+            to provide an AI-assisted health assessment, possible
+            condition patterns and general healthcare guidance.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="{{ url_for('prediction') }}"
+                class="hero-btn">
+
+                <i class="fa-solid fa-stethoscope"></i>
+
+                Start Prediction
+
+            </a>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="hero-btn secondary">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                View Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-right">
+
+        <div class="doctor-card">
+
+            <div class="doctor-image">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+            </div>
+
+            <h2>
+                Smart Healthcare Analysis
+            </h2>
+
+            <p>
+                Patient Data → Symptoms → AI Analysis → Health Insights
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="why-section">
+
+    <h2 class="why-title">
+        Healthcare Analysis & Disease Prediction System
+    </h2>
+
+    <p class="why-text">
+        A centralized platform for patient analysis,
+        symptom-based assessment, prediction history
+        and healthcare statistics.
+    </p>
+
+</section>
+
+{% endblock %}

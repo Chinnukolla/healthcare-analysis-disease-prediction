@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}
+HealthAI | History
+{% endblock %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="page-header">
+
+        <h1>
+            Prediction History
+        </h1>
+
+        <p>
+            Review previous patient assessments.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        {% if records %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Patient
+                        </th>
+
+                        <th>
+                            Age
+                        </th>
+
+                        <th>
+                            Gender
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Prediction
+                        </th>
+
+                        <th>
+                            Score
+                        </th>
+
+                        <th>
+                            Condition
+                        </th>
+
+                        <th>
+                            Result
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>
+                            {{ record.patient_name }}
+                        </td>
+
+                        <td>
+                            {{ record.age }}
+                        </td>
+
+                        <td>
+                            {{ record.gender }}
+                        </td>
+
+                        <td>
+                            {{ record.created_at }}
+                        </td>
+
+                        <td>
+                            {{ record.disease }}
+                        </td>
+
+                        <td>
+                            {{ record.percentage }}%
+                        </td>
+
+                        <td>
+                            {{ record.condition }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('result_by_id', prediction_id=record.id) }}"
+                                class="view-btn">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div style="text-align:center;padding:50px;">
+
+            <i
+                class="fa-solid fa-folder-open"
+                style="font-size:45px;color:#0875ed;">
+            </i>
+
+            <h2 style="margin-top:15px;">
+                No prediction history
+            </h2>
+
+            <p style="color:#718096;margin-top:8px;">
+                Start your first health assessment.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

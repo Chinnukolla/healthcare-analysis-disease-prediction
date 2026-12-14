@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}
+HealthAI | Dashboard
+{% endblock %}
+
+{% block head %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="page-header">
+
+        <h1>
+            HealthAI Dashboard
+        </h1>
+
+        <p>
+            Overall prediction and health assessment statistics.
+        </p>
+
+    </div>
+
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h3>
+                {{ total }}
+            </h3>
+
+            <p>
+                Total Assessments
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-mars"></i>
+            </div>
+
+            <h3>
+                {{ male }}
+            </h3>
+
+            <p>
+                Male
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-venus"></i>
+            </div>
+
+            <h3>
+                {{ female }}
+            </h3>
+
+            <p>
+                Female
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3>
+                {{ healthy }}
+            </h3>
+
+            <p>
+                No Strong Risk
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h3>
+                {{ risk }}
+            </h3>
+
+            <p>
+                Risk Patterns
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="charts">
+
+
+        <div class="chart-card">
+
+            <h2>
+                Gender Distribution
+            </h2>
+
+            <canvas id="genderChart"></canvas>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h2>
+                Health Condition Distribution
+            </h2>
+
+            <canvas id="healthChart"></canvas>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h2>
+                Disease Distribution
+            </h2>
+
+            <canvas id="diseaseChart"></canvas>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h2>
+                Assessment Overview
+            </h2>
+
+            <canvas id="overviewChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const genderLabels = [
+    "Male",
+    "Female",
+    "Other"
+];
+
+const genderValues = [
+    {{ male }},
+    {{ female }},
+    {{ other }}
+];
+
+
+new Chart(
+    document.getElementById("genderChart"),
+    {
+        type: "pie",
+
+        data: {
+
+            labels: genderLabels,
+
+            datasets: [
+                {
+                    data: genderValues
+                }
+            ]
+
+        },
+
+        options: {
+            responsive: true
+        }
+    }
+);
+
+
+new Chart(
+    document.getElementById("healthChart"),
+    {
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "No Strong Risk",
+                "Risk Pattern"
+            ],
+
+            datasets: [
+                {
+                    data: [
+                        {{ healthy }},
+                        {{ risk }}
+                    ]
+                }
+            ]
+
+        },
+
+        options: {
+            responsive: true
+        }
+    }
+);
+
+
+new Chart(
+    document.getElementById("diseaseChart"),
+    {
+        type: "bar",
+
+        data: {
+
+            labels:
+                {{ chart_labels|tojson }},
+
+            datasets: [
+                {
+                    label:
+                        "Predictions",
+
+                    data:
+                        {{ chart_values|tojson }}
+                }
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            scales: {
+
+                y: {
+                    beginAtZero: true
+                }
+
+            }
+
+        }
+    }
+);
+
+
+new Chart(
+    document.getElementById("overviewChart"),
+    {
+        type: "polarArea",
+
+        data: {
+
+            labels: [
+                "Male",
+                "Female",
+                "Healthy",
+                "Risk"
+            ],
+
+            datasets: [
+                {
+                    data: [
+                        {{ male }},
+                        {{ female }},
+                        {{ healthy }},
+                        {{ risk }}
+                    ]
+                }
+            ]
+
+        },
+
+        options: {
+            responsive: true
+        }
+    }
+);
+
+</script>
+
+{% endblock %}

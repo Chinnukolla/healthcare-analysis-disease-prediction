@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}HealthAI{% endblock %}
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('home') }}"
+       class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        HealthAI
+
+    </a>
+
+    {% if session.get('user_id') %}
+
+    <nav class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('prediction') }}">
+            Prediction
+        </a>
+
+        <a href="{{ url_for('history') }}">
+            History
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('about') }}">
+            About
+        </a>
+
+        <a href="{{ url_for('contact') }}">
+            Contact
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </nav>
+
+    {% else %}
+
+    <nav class="nav-links">
+
+        <a href="{{ url_for('login') }}"
+           class="signin-btn">
+
+            Sign In
+
+        </a>
+
+        <a href="{{ url_for('signup') }}"
+           class="signup-btn">
+
+            Sign Up
+
+        </a>
+
+    </nav>
+
+    {% endif %}
+
+</header>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+    <div class="flash-container">
+
+        {% for category, message in messages %}
+
+        <div class="flash {{ category }}">
+
+            {{ message }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+{% block content %}{% endblock %}
+
+
+<footer class="footer">
+
+    <div>
+
+        <strong>
+            <i class="fa-solid fa-heart-pulse"></i>
+            HealthAI
+        </strong>
+
+        <p>
+            Healthcare Analysis & Disease Prediction System
+        </p>
+
+    </div>
+
+    <p>
+        © 2026 HealthAI. Healthcare information should be reviewed by qualified professionals.
+    </p>
+
+</footer>
+
+</body>
+
+</html>
